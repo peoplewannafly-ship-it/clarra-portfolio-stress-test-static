@@ -739,7 +739,7 @@ function financeTransition(card, overlay, arcs) {
   const hero = document.getElementById('rec1207085146');
   const nav = hero.querySelector('.cx-hero-links');
   const content = hero.querySelector('#molecule-175567740807670930');
-  const breakpoint = matchMedia('(max-width: 979px)');
+  const breakpoint = matchMedia('(max-width: 1199px)');
   const desktopSlot = document.createComment('Mercury hero links');
   nav.before(desktopSlot);
   // Keep the links directly after the primary CTA in the same layout and zoom context.

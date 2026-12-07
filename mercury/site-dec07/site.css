@@ -770,6 +770,97 @@ html body #responsibility .os-sticky,html body #process .q-process-sticky{positi
  #budget .budget-answer .cx-lead{font-size:clamp(20px,5.3vw,24px);line-height:1.28}
 }
 
+@media (max-width: 1199px) {
+  #rec1207085146 { padding-bottom: 0 !important }
+  #rec1207085146 .t396__artboard {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  #rec1207085146 [data-group-id="175567741844132200"] {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    zoom: 1 !important;
+    transform: none !important;
+    margin: 0 !important;
+  }
+  #rec1207085146 #molecule-175567741844132200,
+  #rec1207085146 [data-group-id="175567740807670930"],
+  #rec1207085146 [data-group-id="175398343699616120"],
+  #rec1207085146 #molecule-175398343699616120 { display: contents !important }
+  #rec1207085146 #molecule-175567740807670930 {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+    align-items: flex-start !important;
+    gap: 18px !important;
+    box-sizing: border-box !important;
+    height: auto !important;
+    width: 100% !important;
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: max(92px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(94px, calc(76px + env(safe-area-inset-bottom))) max(16px, env(safe-area-inset-left)) !important;
+  }
+  #rec1207085146 [data-elem-id="1753966709789"],
+  #rec1207085146 [data-elem-id="1753966709786"] {
+    position: relative !important;
+    inset: auto !important;
+    width: min(100%, 560px) !important;
+    height: auto !important;
+    margin: 0 !important;
+  }
+  #rec1207085146 [data-elem-id="1753966709789"] .tn-atom {
+    display: block;
+    height: auto !important;
+    font-size: clamp(42px, 12vw, 78px) !important;
+    line-height: .98 !important;
+  }
+  #rec1207085146 [data-elem-id="1753966709786"] .tn-atom {
+    display: block;
+    height: auto !important;
+    font-size: clamp(15px, 3.8vw, 19px) !important;
+    line-height: 1.3 !important;
+  }
+  #rec1207085146 a[data-group-id="175396766307065570"] {
+    position: relative !important;
+    inset: auto !important;
+    max-width: 100%;
+    width: max-content !important;
+    margin: 0 !important;
+  }
+  #rec1207085146 #molecule-175567740807670930 .cx-hero-links {
+    position: static !important;
+    inset: auto !important;
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: flex-start;
+    gap: 6px;
+    max-width: 100%;
+    width: auto;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+  }
+  #rec1207085146 .cx-hero-links a {
+    white-space: nowrap;
+    font-size: 12px;
+    min-height: 36px;
+    box-sizing: border-box;
+  }
+  #rec1207085146 .cx-hero-links span { font-variant-emoji: text }
+  body.fx-at-hero [data-group-id="176235923884496690"] { visibility: hidden !important }
+}
+@media(max-width:1199px) {
+  body.fx-at-hero #rec1522841641 { opacity:0!important; pointer-events:none!important }
+  body.fx-at-hero #rec1522841641 * { visibility:hidden!important; pointer-events:none!important }
+  #rec1207085146 #molecule-175567740807670930 .t-animate {
+    transform:none!important;
+    transition-property:opacity!important;
+  }
+}
+
 .project-phone.t-form .t-submit{line-height:1.3;height:auto;width:auto;font:inherit;white-space:normal}
 .project-phone button>*{pointer-events:none}
 .project-phone .js-errorbox-all,.project-phone .js-successbox{flex-basis:100%}
@@ -782,3 +873,8 @@ html body #responsibility .os-sticky,html body #process .q-process-sticky{positi
 html:has(#photo-dialog[open]) #mercury-contact-dock{visibility:hidden}
 #budget{scroll-margin-top:65px}
 @media(max-width:720px){.project-phone.t-form .t-submit{width:100%}}
+
+@media(max-width:1199px){
+ #rec1207085146 #molecule-175567740807670930 > :is(.t396__elem,.tn-group,.cx-hero-links){flex-shrink:0!important}
+ #rec1207085146 #molecule-175567740807670930 .cx-hero-links{transform:none!important;align-self:stretch}
+}
