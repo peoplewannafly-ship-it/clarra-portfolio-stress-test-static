@@ -872,3 +872,11 @@ if(location.pathname.replace(/\/+$/,'')==='/serdce-stolici'&&document.querySelec
  heartScript.src='https://go.clarra.ru/mercury/heart-v1/case.js';
  document.head.appendChild(heartScript);
 }
+
+;(()=>{
+ const page=location.pathname.replace(/\/+$/,'');
+ const item=new Map([['/foriver',['86812306','sr06-v1']],['/level-akademicheskaya',['379621309','level-v1']]]).get(page);
+ if(!item||!document.querySelector('#allrecords[data-tilda-page-id="'+item[0]+'"]'))return;
+ const load=()=>{const s=document.createElement('script');s.src='https://go.clarra.ru/mercury/'+item[1]+'/case.js';document.head.appendChild(s)};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load,{once:true});else load();
+})();
