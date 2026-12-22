@@ -1,0 +1,97 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Тур 360° · Foriver · 130 м²</title>
+<style>
+@font-face{font-family:Liter;src:url(assets/liter.ttf)}*{box-sizing:border-box}
+body{margin:0;color:white;background:#1a1815;font:16px/1.2 Liter,Arial,sans-serif;overflow:hidden}
+button{color:inherit;background:transparent;cursor:pointer;padding:0;border:0;font:inherit;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation}
+button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+svg{width:21px;height:21px}
+#tour,canvas,#poster,#marks,#tour:after{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+#poster{object-fit:cover;filter:brightness(.7)}
+#tour:after{content:'';background:linear-gradient(180deg,#0b0c0c80,transparent 28%,transparent 66%,#090908bf);pointer-events:none}
+#stage{cursor:grab;touch-action:pan-y;opacity:0;outline:none}
+.expanded #stage{touch-action:none}
+#stage:active{cursor:grabbing}
+#marks,#ghost{pointer-events:none}#ghost{opacity:0}
+.bar,.tools,.lower,#hint,#loadLine{position:absolute;z-index:3}
+#loadLine{height:2px;top:0;width:42%;background:#fff;animation:loading 1.5s infinite ease-in-out}@keyframes loading{from{left:-43%}to{left:100%}}
+.bar,.lower{left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+:root{--pad:clamp(26px,4vw,86px)}
+.bar>* , .lower>*{pointer-events:auto}
+.bar{top:26px;gap:18px}
+#count{letter-spacing:.13em;font-size:12px;color:#fffd;text-transform:uppercase}#current{font-size:clamp(27px,2.7vw,50px);letter-spacing:-.043em;font-weight:400;margin:4px 0 0}.name{text-shadow:0 2px 16px #0008}
+.glass,.tools button,.node span{background:#12131169;border:1px solid #fff6;backdrop-filter:blur(19px);-webkit-backdrop-filter:blur(19px);border-radius:100px}
+.controls,.lower .switch,.tools,.light{display:flex;align-items:center;gap:8px}
+.light{padding:5px;gap:0}.light button{padding:12px 19px;font-size:15px;transition:background .3s;border-radius:60px}
+button[aria-pressed=true]:not(#full){background:#f8f6ef;color:#191917}
+button:hover:not([aria-pressed=true]){background-color:#ffffff30}
+.tools{right:var(--pad);top:50%;transform:translateY(-50%);flex-direction:column}
+.tools button,.switch button,#full{height:46px;width:46px}
+.lower{bottom:28px;justify-content:flex-start;gap:20px;right:285px}
+#rail{display:flex;gap:4px;padding:5px}
+#rail button{padding:3px 14px 3px 4px;border-radius:80px;font-size:14px}
+#rail img{height:36px;width:36px;object-fit:cover;border-radius:50%}
+#rail button[aria-pressed=true]{padding-right:17px}
+#hint{top:73%;left:50%;transform:translateX(-50%);pointer-events:none;transition:opacity .55s;font-size:14px;white-space:nowrap;padding:11px 18px;display:flex;align-items:center;gap:10px}
+button[hidden],[hidden]{display:none!important}
+.node{pointer-events:auto;position:absolute;top:0;left:0;display:grid;place-items:center;z-index:1;background:none!important}
+.node i{display:grid;place-items:center;background:#fffc;border:1px solid #fff;width:35px;height:35px;border-radius:50%;color:#191b1a;box-shadow:0 0 0 6px #ffffff42;transition:scale .3s}
+.node span{position:absolute;bottom:calc(100% + 13px);padding:7px 13px;font-size:13px}
+.node:hover i{scale:1.12}
+.expanded .lower{right:var(--pad);justify-content:center}
+@media(max-width:1260px){.lower{right:var(--pad);bottom:75px}#rail button{font-size:13px;padding-right:10px}.expanded .lower{bottom:25px}#hint{top:66%}}
+@media(max-width:950px){.lower{justify-content:center;gap:10px}#rail img{display:none}#rail button,#rail button[aria-pressed=true]{padding:10px}#rail{gap:0}.switch button{width:37px;height:37px}}
+@media(max-width:760px){
+:root{--pad:16px}.bar{top:18px;align-items:flex-start}.name{padding-left:3px}
+#current{font-size:26px}#count{font-size:10px}
+.tools button,#full{width:39px;height:39px}.tools{gap:7px;top:47%}.tools svg{width:18px}
+.light{position:absolute;left:0;top:65px;padding:4px}.light button{padding:9px 15px;font-size:13px}
+.lower,.expanded .lower{bottom:68px;display:block;left:0;right:0}.expanded .lower{bottom:calc(15px + env(safe-area-inset-bottom))}
+#rail{display:flex;overflow:auto;max-width:100%;background:transparent;backdrop-filter:none;border:0;padding:0 15px;border-radius:0;gap:7px;scrollbar-width:none;scroll-snap-type:x proximity}
+#rail::-webkit-scrollbar{display:none}
+#rail button,#rail button[aria-pressed=true]{padding:10px 13px;font-size:13px;border:1px solid #fff6;scroll-snap-align:center;flex-shrink:0}
+#rail button:not([aria-pressed=true]){background:#151616a1;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.switch{position:absolute;left:16px;bottom:52px}
+#hint{font-size:12px;top:60%;padding:8px 14px}
+}
+@media(max-height:460px) and (min-width:620px){.bar{top:10px}.light{position:static}.lower{bottom:12px!important}.tools button{width:36px;height:36px}.tools{top:53%}#hint{display:none}#current{font-size:21px}.lower .switch{display:none}.light button{padding:8px 10px}.tools{gap:3px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-height:520px) and (max-width:620px){#hint{display:none}}
+#map{height:46px;padding:0 18px;font-size:15px}
+.bar{align-items:flex-start}
+.node span{font-size:12px}
+#rail button{font-size:14px}
+@media(max-width:760px){#map{width:39px;height:39px;padding:0}#map span{display:none}#current{font-size:24px}.bar{gap:4px}#rail button{font-size:13px}}
+@media(max-width:360px){#current{font-size:21px}}
+@media(min-width:1261px) and (max-width:1380px){#rail button,#rail button[aria-pressed=true]{padding-right:10px;font-size:13px}.lower{gap:10px}}
+
+#rail{min-width:0;max-width:100%;overflow-x:auto;scrollbar-width:none;position:relative}
+#rail button{flex-shrink:0}
+#rail::-webkit-scrollbar{display:none}
+.light button{padding-block:10px}
+@media(min-width:761px) and (max-width:1490px){.lower{right:var(--pad);bottom:82px;justify-content:center;gap:12px}.expanded .lower{bottom:22px}#rail button,#rail button[aria-pressed=true]{padding-right:10px;font-size:13px}}
+@media(min-width:761px) and (max-width:1110px){#rail img{display:none}#rail button,#rail button[aria-pressed=true]{padding:10px 9px}.lower .switch{display:flex}}
+@media(max-width:760px){.light button{padding:9px 16px}.name{max-width:calc(100% - 88px)}#current{font-size:clamp(20px,5.9vw,26px)}}
+@media(max-width:370px){#count{font-size:10px}#current{font-size:19px}}
+@media(max-height:460px){#hint{display:none}.light{top:48px}}
+@media(max-height:460px) and (max-width:760px){.lower:not(.expanded .lower){bottom:65px!important}}
+
+@media(min-width:761px){
+.lower{max-width:min(1190px,91vw);left:0;right:0;margin:auto;gap:14px;justify-content:center;bottom:80px}
+.lower .switch{flex-shrink:0}
+#rail{min-width:0;max-width:100%;flex:0 1 auto;justify-content:flex-start}
+.expanded .lower{bottom:22px}
+}
+@media(min-width:761px) and (max-height:490px){.lower{bottom:18px}}
+@media(max-width:760px){.name{max-width:calc(100% - 88px)}#current{font-size:clamp(18px,5.4vw,25px)}}
+#rail{overscroll-behavior-x:contain}
+</style></head>
+<body><main id="tour" aria-label="Интерактивная панорама">
+<img id="poster" src="tiny/11.webp" alt=""><canvas id="stage" tabindex="0" aria-label="Обзор на 360 градусов. Поворачивайте мышью, пальцем или стрелками."></canvas><canvas id="ghost"></canvas><div id="marks"></div><div id="loadLine"></div>
+<div class="bar"><div class="name"><div id="count">Тур 360° &nbsp; / &nbsp; <span id="index">01</span> — 11</div><h1 id="current" aria-live="polite">Гостиная</h1></div>
+<div class="controls"><button id="map" class="glass" aria-label="План квартиры"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h18v18H3z M3 13h7m3 0h8M13 3v6m0 4v8M17 17h4"/></svg><span>План</span></button><button id="full" class="glass" aria-label="На весь экран" data-i="full"></button></div></div>
+<div class="tools"><button id="more" data-i="plus" aria-label="Приблизить"></button><button id="less" data-i="minus" aria-label="Отдалить"></button><button id="spin" aria-pressed="false" aria-label="Автовращение" data-i="spin"></button></div>
+<div id="hint" class="glass" data-i="move">Потяните, чтобы осмотреться</div>
+<div class="lower"><div class="switch"><button id="prev" class="glass" data-i="left" aria-label="Предыдущая комната"></button><button id="next" class="glass" data-i="right" aria-label="Следующая комната"></button></div><div class="glass" id="rail" role="group" aria-label="Выберите комнату"></div></div>
+</main><script src="tour.js"></script></body></html>
