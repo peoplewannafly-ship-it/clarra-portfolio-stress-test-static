@@ -867,3 +867,8 @@ function boot(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 
 })();
+if(location.pathname.replace(/\/+$/,'')==='/serdce-stolici'&&document.querySelector('#allrecords[data-tilda-page-id="86824476"]')){
+ const heartScript=document.createElement('script');
+ heartScript.src='https://go.clarra.ru/mercury/heart-v1/case.js';
+ document.head.appendChild(heartScript);
+}
