@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ЖК Остров · Объёмный план квартиры</title>
+<meta name="robots" content="noindex,nofollow"><style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+html,body,#model{width:100%;height:100%;margin:0;overflow:hidden;background:transparent}
+#model{touch-action:pan-y;cursor:grab;outline-offset:-3px}
+#model.drag{cursor:grabbing}
+canvas{display:block;width:100%;height:100%}
+button{position:absolute;top:0;left:0;display:grid;place-items:center;cursor:pointer;border-radius:50%;border:1px solid #fff9e2c7;color:#fffaf0;background:rgba(30,29,25,.89);height:clamp(25px,3.8vw,41px);aspect-ratio:1;padding:0;box-shadow:0 3px 12px #100f0a52;letter-spacing:.025em;font:500 clamp(11px,1.4vw,14px)/1 Arial,sans-serif;transition:background .22s,color .22s}
+button:hover,button:focus-visible{background:#fffae9;color:#17170f}
+button::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid #fff6d452}
+html{color-scheme:dark}canvas{filter:drop-shadow(0 11px 9px #00000090)}</style></head><body>
+<div id="model" role="group" tabindex="0" aria-label="Объёмный план. Поворачивайте перетаскиванием или стрелками, выбирайте комнату нажатием"></div>
+<script type="module" src="./apartment.js"></script>
+</body></html>
